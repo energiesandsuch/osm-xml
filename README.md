@@ -122,6 +122,13 @@ fn tag_count(doc: &osm::OSM) -> usize {
 
 
 ## Changelog
+### 0.6.1
+> 2026-08-09
+
+- Update xml-rs dependency
+- Remove fnv dependency
+- Format, Clippy, and Warnings
+
 ### 0.6.0
 > 2018-02-03
 
