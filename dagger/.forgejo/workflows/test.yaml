@@ -1,0 +1,19 @@
+name: Run tests
+
+enable-email-notifications: true
+
+on:
+  push:
+    branches:
+      - "latest"
+  pull_request:
+
+jobs:
+  test-rust:
+    runs-on: dagger
+
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run whole pipeline
+        run: dagger call run

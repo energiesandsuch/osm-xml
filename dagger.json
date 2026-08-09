@@ -1,0 +1,15 @@
+{
+  "name": "osm-xml",
+  "engineVersion": "v0.21.7",
+  "sdk": {
+    "source": "go"
+  },
+  "dependencies": [
+    {
+      "name": "rust",
+      "source": "codeberg.org/clouds666/daggerverse/rust@latest",
+      "pin": "ddcf4456327cb478c49fdfa5d5cd79202badc823"
+    }
+  ],
+  "source": "dagger"
+}

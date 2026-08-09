@@ -178,7 +178,10 @@ fn is_closed_loop(way: &Way) -> bool {
 fn has_matching_rule_value(rule: &Rule, tag: &Tag) -> bool {
     match rule.polygon {
         RuleType::All => true,
-        RuleType::Whitelist => rule.values.iter().any(|val| !val.is_empty() && *val == tag.val),
+        RuleType::Whitelist => rule
+            .values
+            .iter()
+            .any(|val| !val.is_empty() && *val == tag.val),
         RuleType::Blacklist => !rule.values.iter().any(|val| *val == tag.val),
     }
 }
@@ -186,7 +189,7 @@ fn has_matching_rule_value(rule: &Rule, tag: &Tag) -> bool {
 #[cfg(test)]
 mod test {
     use super::*;
-    use elements::{Tag, UnresolvedReference, Way};
+    use crate::elements::{Tag, UnresolvedReference, Way};
 
     #[test]
     fn tagless_and_nonloop_is_not_polygon() {
