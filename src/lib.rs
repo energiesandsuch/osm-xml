@@ -349,7 +349,7 @@ fn parse_bounds(attrs: &Vec<OwnedAttribute>) -> Result<ElementData, Error> {
 
 fn find_attribute<T>(name: &str, attrs: &Vec<OwnedAttribute>) -> Result<T, ErrorReason>
 where
-    ErrorReason: From<<T as std::str::FromStr>::Err>,
+    ErrorReason: From<<T as FromStr>::Err>,
     T: FromStr,
 {
     let val_raw = try!(find_attribute_uncasted(name, attrs));
