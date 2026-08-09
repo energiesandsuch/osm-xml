@@ -1,18 +1,19 @@
-#![deny(missing_copy_implementations, trivial_numeric_casts, trivial_casts, unused_qualifications)]
+#![deny(missing_copy_implementations, trivial_numeric_casts, trivial_casts)]
 
 use std::io::prelude::*;
 use std::str::FromStr;
 
-use xml::reader::{EventReader, XmlEvent};
 use xml::attribute::OwnedAttribute;
+use xml::reader::{EventReader, XmlEvent};
 
 pub mod error;
 use error::{Error, ErrorReason};
 use fnv::FnvHashMap;
 
 mod elements;
-pub use elements::{Bounds, Coordinate, Id, Member, Node, Reference, Relation, Role, Tag,
-                   UnresolvedReference, Way};
+pub use elements::{
+    Bounds, Coordinate, Id, Member, Node, Reference, Relation, Role, Tag, UnresolvedReference, Way,
+};
 mod polygon;
 
 #[derive(Debug)]
@@ -42,11 +43,11 @@ impl OSM {
             match parse_element_data(&mut parser) {
                 Err(Error::XmlParseError(err)) => return Err(Error::XmlParseError(err)),
                 Err(Error::BoundsMissing(_)) => osm.bounds = None,
-                Err(Error::MalformedTag(_)) |
-                Err(Error::MalformedNode(_)) |
-                Err(Error::MalformedWay(_)) |
-                Err(Error::MalformedRelation(_)) |
-                Err(Error::UnknownElement) => continue,
+                Err(Error::MalformedTag(_))
+                | Err(Error::MalformedNode(_))
+                | Err(Error::MalformedWay(_))
+                | Err(Error::MalformedRelation(_))
+                | Err(Error::UnknownElement) => continue,
                 Ok(data) => match data {
                     ElementData::EndOfDocument => return Ok(osm),
                     ElementData::Ignored => continue,
@@ -89,15 +90,18 @@ impl OSM {
 
     pub fn resolve_reference<'a>(&self, reference: &UnresolvedReference) -> Reference<'_> {
         match *reference {
-            UnresolvedReference::Node(id) => self.nodes
+            UnresolvedReference::Node(id) => self
+                .nodes
                 .get(&id)
                 .map(Reference::Node)
                 .unwrap_or(Reference::Unresolved),
-            UnresolvedReference::Way(id) => self.ways
+            UnresolvedReference::Way(id) => self
+                .ways
                 .get(&id)
                 .map(Reference::Way)
                 .unwrap_or(Reference::Unresolved),
-            UnresolvedReference::Relation(id) => self.relations
+            UnresolvedReference::Relation(id) => self
+                .relations
                 .get(&id)
                 .map(Reference::Relation)
                 .unwrap_or(Reference::Unresolved),
@@ -125,7 +129,6 @@ enum ElementData {
     EndOfDocument,
     Ignored,
 }
-
 
 impl FromStr for ElementType {
     type Err = Error;
@@ -185,7 +188,7 @@ fn parse_relation<R: Read>(
                             id: id,
                             members: members,
                             tags: tags,
-                        }))
+                        }));
                     }
                     _ => continue,
                 }
@@ -196,13 +199,16 @@ fn parse_relation<R: Read>(
                 let element_type = ElementType::from_str(&name.local_name)?;
 
                 match element_type {
-                    ElementType::Tag => if let Ok(tag) = parse_tag(&attributes) {
-                        tags.push(tag);
-                    },
+                    ElementType::Tag => {
+                        if let Ok(tag) = parse_tag(&attributes) {
+                            tags.push(tag);
+                        }
+                    }
                     ElementType::Member => {
                         let el_type = find_attribute_uncasted("type", &attributes)
                             .map_err(Error::MalformedRelation)?;
-                        let el_ref = find_attribute("ref", &attributes).map_err(Error::MalformedRelation)?;
+                        let el_ref =
+                            find_attribute("ref", &attributes).map_err(Error::MalformedRelation)?;
                         let el_role = find_attribute_uncasted("role", &attributes)
                             .map_err(Error::MalformedRelation)?;
 
@@ -217,12 +223,12 @@ fn parse_relation<R: Read>(
 
                         members.push(el);
                     }
-                    ElementType::Bounds |
-                    ElementType::Node |
-                    ElementType::Relation |
-                    ElementType::Way |
-                    ElementType::NodeRef => {
-                        return Err(Error::MalformedRelation(ErrorReason::IllegalNesting))
+                    ElementType::Bounds
+                    | ElementType::Node
+                    | ElementType::Relation
+                    | ElementType::Way
+                    | ElementType::NodeRef => {
+                        return Err(Error::MalformedRelation(ErrorReason::IllegalNesting));
                     }
                 }
             }
@@ -256,19 +262,22 @@ fn parse_way<R: Read>(
                 let element_type = ElementType::from_str(&name.local_name)?;
 
                 match element_type {
-                    ElementType::Tag => if let Ok(tag) = parse_tag(&attributes) {
-                        tags.push(tag);
-                    },
+                    ElementType::Tag => {
+                        if let Ok(tag) = parse_tag(&attributes) {
+                            tags.push(tag);
+                        }
+                    }
                     ElementType::NodeRef => {
-                        let node_ref = find_attribute("ref", &attributes).map_err(Error::MalformedWay)?;
+                        let node_ref =
+                            find_attribute("ref", &attributes).map_err(Error::MalformedWay)?;
                         node_refs.push(UnresolvedReference::Node(node_ref));
                     }
-                    ElementType::Bounds |
-                    ElementType::Node |
-                    ElementType::Relation |
-                    ElementType::Way |
-                    ElementType::Member => {
-                        return Err(Error::MalformedWay(ErrorReason::IllegalNesting))
+                    ElementType::Bounds
+                    | ElementType::Node
+                    | ElementType::Relation
+                    | ElementType::Way
+                    | ElementType::Member => {
+                        return Err(Error::MalformedWay(ErrorReason::IllegalNesting));
                     }
                 }
             }
@@ -303,16 +312,18 @@ fn parse_node<R: Read>(
                 let element_type = ElementType::from_str(&name.local_name)?;
 
                 match element_type {
-                    ElementType::Tag => if let Ok(tag) = parse_tag(&attributes) {
-                        tags.push(tag);
-                    },
-                    ElementType::Bounds |
-                    ElementType::Node |
-                    ElementType::Relation |
-                    ElementType::Way |
-                    ElementType::NodeRef |
-                    ElementType::Member => {
-                        return Err(Error::MalformedNode(ErrorReason::IllegalNesting))
+                    ElementType::Tag => {
+                        if let Ok(tag) = parse_tag(&attributes) {
+                            tags.push(tag);
+                        }
+                    }
+                    ElementType::Bounds
+                    | ElementType::Node
+                    | ElementType::Relation
+                    | ElementType::Way
+                    | ElementType::NodeRef
+                    | ElementType::Member => {
+                        return Err(Error::MalformedNode(ErrorReason::IllegalNesting));
                     }
                 }
             }
