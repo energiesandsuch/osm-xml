@@ -1,5 +1,6 @@
 #![deny(missing_copy_implementations, trivial_numeric_casts, trivial_casts)]
 
+use std::collections::HashMap;
 use std::io::prelude::*;
 use std::str::FromStr;
 
@@ -8,7 +9,6 @@ use xml::reader::{EventReader, XmlEvent};
 
 pub mod error;
 use error::{Error, ErrorReason};
-use fnv::FnvHashMap;
 
 mod elements;
 pub use elements::{
@@ -19,18 +19,18 @@ mod polygon;
 #[derive(Debug)]
 pub struct OSM {
     pub bounds: Option<Bounds>,
-    pub nodes: FnvHashMap<Id, Node>,
-    pub ways: FnvHashMap<Id, Way>,
-    pub relations: FnvHashMap<Id, Relation>,
+    pub nodes: HashMap<Id, Node>,
+    pub ways: HashMap<Id, Way>,
+    pub relations: HashMap<Id, Relation>,
 }
 
 impl OSM {
     fn empty() -> OSM {
         OSM {
             bounds: None,
-            nodes: FnvHashMap::default(),
-            ways: FnvHashMap::default(),
-            relations: FnvHashMap::default(),
+            nodes: HashMap::default(),
+            ways: HashMap::default(),
+            relations: HashMap::default(),
         }
     }
 
