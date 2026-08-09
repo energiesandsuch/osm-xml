@@ -15,5 +15,5 @@ keywords = [
 license = "MIT"
 
 [dependencies]
-xml-rs = "0.7"
+xml-rs = "0.8.29"
 fnv = "1.0.6"
