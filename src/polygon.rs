@@ -1,4 +1,4 @@
-use elements::{Way, Tag};
+use crate::elements::{Way, Tag};
 
 struct Rule {
     key: &'static str,

@@ -2,6 +2,7 @@
 name = "osm-xml"
 version = "0.6.2"
 authors = ["Iivari Äikäs <iivari.aikas@gmail.com>"]
+edition = "2024"
 
 description = "OSM xml parser for Rust"
 homepage = "https://github.com/orva/osm-xml"
