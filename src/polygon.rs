@@ -168,7 +168,7 @@ fn is_closed_loop(way: &Way) -> bool {
     let first = way.nodes.first();
     let last = way.nodes.last();
 
-    if let None = first.and(last) {
+    if first.and(last).is_none() {
         return false;
     }
 
@@ -178,7 +178,7 @@ fn is_closed_loop(way: &Way) -> bool {
 fn has_matching_rule_value(rule: &Rule, tag: &Tag) -> bool {
     match rule.polygon {
         RuleType::All => true,
-        RuleType::Whitelist => rule.values.iter().any(|val| *val != "" && *val == tag.val),
+        RuleType::Whitelist => rule.values.iter().any(|val| !val.is_empty() && *val == tag.val),
         RuleType::Blacklist => !rule.values.iter().any(|val| *val == tag.val),
     }
 }

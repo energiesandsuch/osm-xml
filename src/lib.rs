@@ -53,20 +53,20 @@ impl OSM {
                     ElementData::Ignored => continue,
                     ElementData::Bounds(minlat, minlon, maxlat, maxlon) => {
                         osm.bounds = Some(Bounds {
-                            minlat: minlat,
-                            minlon: minlon,
-                            maxlat: maxlat,
-                            maxlon: maxlon,
+                            minlat,
+                            minlon,
+                            maxlat,
+                            maxlon,
                         });
                     }
                     ElementData::Node(id, lat, lon, tags) => {
                         osm.nodes.insert(
                             id,
                             Node {
-                                id: id,
-                                lat: lat,
-                                lon: lon,
-                                tags: tags,
+                                id,
+                                lat,
+                                lon,
+                                tags,
                             },
                         );
                     }
@@ -74,9 +74,9 @@ impl OSM {
                         osm.ways.insert(
                             id,
                             Way {
-                                id: id,
+                                id,
                                 nodes: node_refs,
-                                tags: tags,
+                                tags,
                             },
                         );
                     }
@@ -185,9 +185,9 @@ fn parse_relation<R: Read>(
                 match element_type {
                     ElementType::Relation => {
                         return Ok(ElementData::Relation(Relation {
-                            id: id,
-                            members: members,
-                            tags: tags,
+                            id,
+                            members,
+                            tags,
                         }));
                     }
                     _ => continue,
@@ -335,7 +335,7 @@ fn parse_node<R: Read>(
 fn parse_tag(attributes: &Vec<OwnedAttribute>) -> Result<Tag, Error> {
     let key = find_attribute_uncasted("k", attributes).map_err(Error::MalformedTag)?;
     let val = find_attribute_uncasted("v", attributes).map_err(Error::MalformedTag)?;
-    Ok(Tag { key: key, val: val })
+    Ok(Tag { key, val })
 }
 
 fn parse_bounds(attrs: &Vec<OwnedAttribute>) -> Result<ElementData, Error> {
