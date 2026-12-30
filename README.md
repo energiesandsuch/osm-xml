@@ -1,10 +1,11 @@
 # osm-xml
 
+<!---
 [![Build Status](https://travis-ci.org/orva/osm-xml.svg?branch=master)](https://travis-ci.org/orva/osm-xml)
 [![Crates.io version](https://img.shields.io/crates/v/osm-xml.svg?maxAge=2592000)](https://crates.io/crates/osm-xml)
-[![Crates.io license](https://img.shields.io/crates/l/osm-xml.svg?maxAge=2592000)](https://github.com/orva/osm-xml/blob/master/LICENSE)
+[![Crates.io license](https://img.shields.io/crates/l/osm-xml.svg?maxAge=2592000)](https://github.com/orva/osm-xml/blob/master/LICENSE)--->
 
-Simple [osm xml v0.6][osm-xml-documentation] parser.
+Simple [osm xml v0.6][osm-xml-documentation] parser. Forked from https://github.com/orva/osm-xml
 
 Structure for the parsed data follows closely how OSM documents are formed: we
 have top level OSM struct containing bounds, [nodes][node-doc] array,
@@ -121,6 +122,13 @@ fn tag_count(doc: &osm::OSM) -> usize {
 
 
 ## Changelog
+### 0.6.1
+> 2026-08-09
+
+- Update xml-rs dependency
+- Remove fnv dependency
+- Format, Clippy, and Warnings
+
 ### 0.6.0
 > 2018-02-03
 

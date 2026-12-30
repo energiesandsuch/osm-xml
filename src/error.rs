@@ -1,5 +1,3 @@
-extern crate xml;
-
 use std::num::{ParseFloatError, ParseIntError};
 
 #[derive(Debug)]
@@ -49,11 +47,12 @@ impl fmt::Display for Error {
             MalformedTag(ref reason) => write!(f, "OSM XML error: Malformed tag: {:?}", reason),
             MalformedNode(ref reason) => write!(f, "OSM XML error: Malformed node: {:?}", reason),
             MalformedWay(ref reason) => write!(f, "OSM XML error: Malformed way: {:?}", reason),
-            MalformedRelation(ref reason) => write!(f, "OSM XML error: Malformed relation: {:?}", reason),
+            MalformedRelation(ref reason) => {
+                write!(f, "OSM XML error: Malformed relation: {:?}", reason)
+            }
             UnknownElement => write!(f, "OSM XML error: Unknown XML element"),
             XmlParseError(ref reason) => write!(f, "OSM XML parse error: {}", reason),
         }
-        
     }
 }
 
@@ -62,7 +61,7 @@ impl ::std::error::Error for Error {
         "OSM XML error"
     }
 
-    fn cause(&self) -> Option<&::std::error::Error> {
+    fn cause(&self) -> Option<&dyn ::std::error::Error> {
         None
     }
 }
